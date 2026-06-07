@@ -1,0 +1,4 @@
+node_modules/
+cookies.json
+explore-output/
+*.log

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Instant Delete",
+  "version": "1.0.0",
+  "description": "Adds a one-click delete button next to each Gemini conversation. No confirmation modal.",
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "gemini-instant-delete",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that adds a one-click, no-confirmation delete button to each Gemini conversation, plus a Playwright dev script to inspect the live Gemini DOM.",
+  "type": "module",
+  "scripts": {
+    "explore": "node tools/explore.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

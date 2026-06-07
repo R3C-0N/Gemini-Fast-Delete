@@ -1,0 +1,49 @@
+/* Gemini Instant Delete — trash button + flicker suppression */
+
+.gd-instant-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gem-sys-color--on-surface-variant, #5f6368);
+  cursor: pointer;
+  flex: 0 0 auto;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gd-instant-delete:hover {
+  background: rgba(217, 48, 37, 0.12);
+  color: #d93025;
+}
+
+.gd-instant-delete:active {
+  background: rgba(217, 48, 37, 0.22);
+}
+
+.gd-instant-delete svg {
+  pointer-events: none;
+}
+
+/* Brief red flash when an automated delete fails. */
+.gd-instant-delete.gd-error {
+  background: #d93025;
+  color: #fff;
+}
+
+/*
+ * While an automated delete runs, hide the transient "..." menu and the confirmation
+ * dialog so the user never sees them flash. Programmatic .click() still works on
+ * elements that are visually hidden, so the sequence completes normally.
+ */
+html.gd-deleting .cdk-overlay-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
